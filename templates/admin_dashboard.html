@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-center text-danger mb-4">Admin Dashboard 🍱</h2>
+<a href="/admin/add_item" class="btn btn-primary mb-3">+ Add New Item</a>
+<table class="table table-hover text-center">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Item Name</th>
+      <th>Price</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td>{{ item[0] }}</td>
+      <td>{{ item[1] }}</td>
+      <td>₹{{ item[2] }}</td>
+      <td>
+        <a href="/admin/delete_item/{{ item[0] }}" class="btn btn-sm btn-danger">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

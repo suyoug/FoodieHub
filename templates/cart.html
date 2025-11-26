@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-center text-danger mb-4">🛒 Your Cart</h2>
+{% if items %}
+<table class="table table-bordered text-center">
+  <thead class="table-danger">
+    <tr>
+      <th>Item</th>
+      <th>Price</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td>{{ item[0] }}</td>
+      <td>₹{{ item[1] }}</td>
+    </tr>
+    {% endfor %}
+    <tr class="fw-bold">
+      <td>Total</td>
+      <td>₹{{ total }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Fixed Place Order button -->
+<form action="/place_order" method="POST">
+  <button type="submit" class="btn btn-success w-100">Place Order</button>
+</form>
+
+{% else %}
+<p class="text-center text-muted">Your cart is empty!</p>
+{% endif %}
+{% endblock %}
